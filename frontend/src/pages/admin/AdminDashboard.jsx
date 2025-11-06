@@ -1,7 +1,10 @@
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, Users, Calendar, TrendingUp } from "lucide-react";
 
 const AdminDashboard = () => {
+  const [recentBookings, setRecentBookings] = useState([]);
+  const [isLoadingBookings, setIsLoadingBookings] = useState(true);
   const stats = [
     {
       title: "Total Revenue",
@@ -33,12 +36,36 @@ const AdminDashboard = () => {
     },
   ];
 
-  const recentBookings = [
-    { id: "BK001", guest: "Sarah Johnson", room: "101", status: "Checked In", date: "2024-01-15" },
-    { id: "BK002", guest: "Michael Chen", room: "205", status: "Confirmed", date: "2024-01-16" },
-    { id: "BK003", guest: "Emma Davis", room: "312", status: "Pending", date: "2024-01-17" },
-    { id: "BK004", guest: "James Wilson", room: "108", status: "Checked In", date: "2024-01-15" },
-  ];
+  useEffect(() => {
+    const fetchBookings = async () => {
+      try {
+        const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8001/api';
+        const token = localStorage.getItem('token');
+        const res = await fetch(`${API_BASE_URL}/bookings`, {
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {})
+          }
+        });
+        if (!res.ok) throw new Error('Failed to load bookings');
+        const data = await res.json();
+        // Normalize for table
+        const normalized = (Array.isArray(data) ? data : []).slice(-10).reverse().map(b => ({
+          id: b.id || '',
+          guest: b.fullName || b.email || '—',
+          room: b.room?.number || b.roomType || '—',
+          status: (b.status || 'Pending').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+          date: b.checkInDate || b.bookingDate?.slice(0,10) || ''
+        }));
+        setRecentBookings(normalized);
+      } catch (e) {
+        setRecentBookings([]);
+      } finally {
+        setIsLoadingBookings(false);
+      }
+    };
+    fetchBookings();
+  }, []);
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -104,7 +131,7 @@ const AdminDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {recentBookings.map((booking) => (
+                {(isLoadingBookings ? [] : recentBookings).map((booking) => (
                   <tr key={booking.id} className="border-b border-border hover:bg-muted/50">
                     <td className="py-3 px-4 text-sm font-medium">{booking.id}</td>
                     <td className="py-3 px-4 text-sm">{booking.guest}</td>

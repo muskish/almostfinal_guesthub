@@ -12,6 +12,7 @@ import Landing from "./pages/Landing";
 import AuthPage from "./pages/auth/AuthPage";
 import BookingPage from "./pages/guest/BookingPage";
 import GuestDashboard from "./pages/guest/GuestDashboard";
+import GuestRooms from "./pages/guest/GuestRooms";
 import StaffDashboard from "./pages/staff/StaffDashboard";
 import ManagementDashboard from "./pages/management/ManagementDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -49,6 +50,7 @@ const AppContent = () => {
         <Route path="/" element={<Landing />} />
         <Route path="/auth/:mode" element={<AuthPage />} />
         <Route path="/booking" element={<BookingPage />} />
+        <Route path="/guest/rooms" element={<GuestRooms />} />
         
         {/* Guest Routes */}
         <Route 

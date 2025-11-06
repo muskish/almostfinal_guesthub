@@ -27,6 +27,9 @@ public class User {
     private String role; // guest, staff, management, admin
 
     private Instant createdAt = Instant.now();
+    private Instant lastLoginAt;
+    private String registeredIp;
+    private String lastLoginIp;
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
@@ -45,4 +48,13 @@ public class User {
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+
+    public Instant getLastLoginAt() { return lastLoginAt; }
+    public void setLastLoginAt(Instant lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+
+    public String getRegisteredIp() { return registeredIp; }
+    public void setRegisteredIp(String registeredIp) { this.registeredIp = registeredIp; }
+
+    public String getLastLoginIp() { return lastLoginIp; }
+    public void setLastLoginIp(String lastLoginIp) { this.lastLoginIp = lastLoginIp; }
 }

@@ -4,8 +4,8 @@ server:
 spring:
   data:
     mongodb:
-      uri: ${MONGO_URL:mongodb://localhost:27017}
-      database: ${DB_NAME:guesthub_db}
+      uri: mongodb+srv://muskan_db:1234567890@login-info.etekate.mongodb.net/?appName=login-info
+      database: muskan_db
   application:
     name: guesthub-backend
 

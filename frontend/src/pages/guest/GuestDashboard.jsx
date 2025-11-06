@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,6 +52,7 @@ const mockServiceRequests = [
 
 const GuestDashboard = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [bookingForm, setBookingForm] = useState({
     checkIn: "",
     checkOut: "",
@@ -93,8 +95,15 @@ const GuestDashboard = () => {
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Guest Dashboard</h1>
-        <p className="text-muted-foreground">Manage your reservations and requests</p>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+          <div>
+            <h1 className="text-3xl font-bold mb-2">Guest Dashboard</h1>
+            <p className="text-muted-foreground">Manage your reservations and requests</p>
+          </div>
+          <Button onClick={() => navigate('/guest/rooms')}>
+            <Bed className="h-4 w-4 mr-2" /> Browse Rooms
+          </Button>
+        </div>
       </div>
       
       <Tabs defaultValue="reservations" className="space-y-6">
